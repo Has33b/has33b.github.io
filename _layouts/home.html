@@ -1,0 +1,159 @@
+---
+layout: default
+---
+
+{% include lang.html %}
+
+{% assign posts = site.posts | where_exp: 'item', 'item.hidden != true' %}
+
+<style>
+  /* ^hxm@remote — Custom publication list */
+
+  #research-list {
+    padding-top: 1.2rem;
+  }
+
+  .research-post {
+    padding: 1.5rem 0;
+    border-bottom: 1px solid var(--main-border-color);
+  }
+
+  .research-post:first-child {
+    padding-top: 0;
+  }
+
+  .research-post:last-child {
+    border-bottom: none;
+  }
+
+  .research-post-title {
+    font-size: 1.35rem;
+    font-weight: 500;
+    line-height: 1.5;
+    margin: 0 0 0.65rem;
+  }
+
+  .research-post-title a {
+    color: #d99a52;
+    text-decoration: none;
+    border-bottom: none;
+    transition: color 0.2s ease;
+  }
+
+  .research-post-title a:hover {
+    color: #ffb86c;
+    text-decoration: none;
+  }
+
+  .research-post-description {
+    font-size: 0.95rem;
+    line-height: 1.8;
+    margin-bottom: 0.85rem;
+    color: var(--text-color);
+  }
+
+  .research-post-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1.2rem;
+    font-size: 0.78rem;
+    color: var(--text-muted-color);
+  }
+
+  .research-post-meta em {
+    font-style: normal;
+  }
+
+  .research-post-meta i {
+    opacity: 0.8;
+  }
+
+  .research-post-meta .categories {
+    color: var(--text-muted-color);
+  }
+
+  html[data-mode="light"] .research-post-title a {
+    color: #9a5a18;
+  }
+
+  html[data-mode="light"] .research-post-title a:hover {
+    color: #70400f;
+  }
+
+  @media (prefers-color-scheme: light) {
+    html:not([data-mode]) .research-post-title a {
+      color: #9a5a18;
+    }
+  }
+
+  @media (max-width: 576px) {
+    .research-post-title {
+      font-size: 1.2rem;
+    }
+
+    .research-post {
+      padding: 1.25rem 0;
+    }
+
+    .research-post-meta {
+      gap: 0.75rem;
+    }
+  }
+</style>
+
+<div id="research-list" class="flex-grow-1 px-xl-1">
+
+  {% for post in posts %}
+
+    <article class="research-post">
+
+      <h2 class="research-post-title">
+        <a href="{{ post.url | relative_url }}">
+          {{ post.title | escape }}
+        </a>
+      </h2>
+
+      <div class="research-post-description">
+        {% if post.description %}
+          {{ post.description | escape }}
+        {% else %}
+          {% include post-summary.html %}
+        {% endif %}
+      </div>
+
+      <div class="research-post-meta">
+
+        <!-- Publication date -->
+        <span>
+          <i class="far fa-calendar fa-fw me-1"></i>
+          {% include datetime.html date=post.date lang=lang %}
+        </span>
+
+        <!-- Estimated reading time -->
+        <span>
+          <i class="far fa-clock fa-fw me-1"></i>
+          {% include read-time.html content=post.content lang=lang %}
+        </span>
+
+        <!-- Research categories -->
+        {% if post.categories.size > 0 %}
+          <span>
+            <i class="far fa-folder-open fa-fw me-1"></i>
+
+            <span class="categories">
+              {% for category in post.categories %}
+                {{ category | escape }}
+                {%- unless forloop.last %}, {% endunless -%}
+              {% endfor %}
+            </span>
+          </span>
+        {% endif %}
+
+      </div>
+
+    </article>
+
+  {% endfor %}
+
+</div>

@@ -1,0 +1,58 @@
+---
+---
+
+@use 'abstracts/variables' with (
+  $theme: '{{ site.theme_mode }}'
+);
+
+/* prettier-ignore */
+@use 'main
+{%- if jekyll.environment == 'production' -%}
+  .bundle
+{%- endif -%}
+';
+
+/* ==================================================
+   Remote Wire - Custom Styling
+   ================================================== */
+
+/* Sidebar branding */
+#sidebar .site-title {
+  font-family: "Consolas", "Courier New", monospace;
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+  white-space: nowrap;
+}
+
+/* Sidebar tagline */
+#sidebar .site-subtitle {
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+/* Sidebar social icons */
+#sidebar .sidebar-bottom {
+  display: flex;
+  align-items: center;
+  flex-wrap: nowrap !important;
+  gap: 0.25rem;
+}
+
+/* Social buttons and theme toggle */
+#sidebar .sidebar-bottom a,
+#sidebar .sidebar-bottom button {
+  width: 1.75rem;
+  height: 1.75rem;
+  min-width: 1.5rem;
+  margin: 0 !important;
+  flex-shrink: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Consistent icon sizing */
+#sidebar .sidebar-bottom i {
+  font-size: 1rem;
+}
