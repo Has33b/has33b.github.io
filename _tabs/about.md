@@ -28,4 +28,4 @@ And perhaps keeping a little bit of the old internet alive.
 
 *“The hacker community may be small, but it possesses the skills that are driving the global economies of the future.”*
 
-— Heather Brooke.
+\- Heather Brooke.
